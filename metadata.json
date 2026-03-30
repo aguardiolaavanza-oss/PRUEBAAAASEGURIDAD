@@ -1,0 +1,7 @@
+{
+  "name": "Avanza Seguridad",
+  "description": "Protección de grado clínico para hogares y negocios. Seguridad avanzada con respuesta inmediata.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-urbanist: "Urbanist", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+.animate-in {
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-from-bottom {
+  from { transform: translateY(1rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in { animation-name: fade-in; }
+.slide-in-from-bottom-4 { animation-name: slide-in-from-bottom; }
+
+/* Specific styling for 1920x851 resolution to make elements more "elongated" (wider) */
+/* This only applies when the screen is at least 1920px wide and 851px high */
+@media screen and (min-width: 1920px) and (min-height: 850px) {
+  /* Increase max-width for main containers to stretch horizontally */
+  main .max-w-7xl {
+    max-width: 1700px !important;
+  }
+  
+  main .max-w-6xl {
+    max-width: 1500px !important;
+  }
+  
+  main .max-w-5xl {
+    max-width: 1400px !important;
+  }
+  
+  main .max-w-4xl {
+    max-width: 1200px !important;
+  }
+  
+  main .max-w-2xl {
+    max-width: 1000px !important;
+  }
+  
+  main .max-w-xl {
+    max-width: 900px !important;
+  }
+
+  main .max-w-lg {
+    max-width: 800px !important;
+  }
+
+  /* Increase horizontal padding on sections to match the wider layout */
+  main section, 
+  main .px-6 {
+    padding-left: 4rem !important;
+    padding-right: 4rem !important;
+  }
+
+  /* Ensure grids take advantage of the extra width */
+  main .grid {
+    gap: 3rem !important;
+  }
+  
+  /* Keep headers (Navbar and Footer) as they are to avoid distortion */
+  nav .max-w-7xl, 
+  header .max-w-7xl,
+  footer .max-w-7xl {
+    max-width: 1280px !important; /* Reset to original max-w-7xl */
+  }
+}
